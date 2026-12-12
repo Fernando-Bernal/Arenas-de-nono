@@ -8,7 +8,7 @@ export default function LoginPage() {
 
   return (
     <main className="m-auto w-full max-w-xs p-6">
-      <h1 className="mb-6 text-xl font-semibold">Arenas de Nono</h1>
+      <h1 className="mb-6 text-2xl font-semibold tracking-tight">Arenas de Nono</h1>
       <form action={action} className="flex flex-col gap-3">
         <input
           name="password"
@@ -16,10 +16,10 @@ export default function LoginPage() {
           placeholder="Contraseña"
           autoFocus
           required
-          className="rounded border px-3 py-2"
+          className="field"
         />
         {error && <p className="text-sm text-red-600">{error}</p>}
-        <button disabled={pending} className="rounded bg-black px-3 py-2 text-white disabled:opacity-50">
+        <button disabled={pending} className="btn">
           Entrar
         </button>
       </form>
