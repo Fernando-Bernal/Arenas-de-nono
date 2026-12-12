@@ -55,7 +55,7 @@ create table if not exists expenses (
 );
 
 insert into properties (name, color) values
-  ('Propiedad 1', '#2563eb'),
-  ('Propiedad 2', '#16a34a'),
-  ('Propiedad 3', '#d97706')
+  ('La Ernestina', '#f4b8cb'),
+  ('Arenas de río', '#f0dcaa'),
+  ('Arenas de mar', '#a8cbf0')
 on conflict (name) do nothing;
