@@ -1,7 +1,19 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-dm-sans);
+  --font-display: var(--font-fraunces);
+}
+
+@theme {
+  --color-paper: #fbf8f1;
+  --color-ink: #10282d;
+  --color-ocean: #0f6b7a;
+  --color-ocean-dark: #0b4f5c;
+  --color-ocean-deep: #073b46;
+  --color-foam: #e7f3f3;
+  --color-sand: #f4ead6;
+  --color-sand-deep: #e6d3ab;
 }
 
 :root {
@@ -9,19 +21,22 @@
 }
 
 body {
-  background: #fff;
-  color: #000;
+  background: var(--color-paper);
+  color: var(--color-ink);
   font-family: var(--font-sans), system-ui, sans-serif;
 }
 
 @layer components {
   .btn {
-    @apply inline-block rounded-lg bg-black px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-neutral-700 disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-ocean px-5 py-2.5 text-sm font-medium text-white shadow-md shadow-ocean/25 transition hover:-translate-y-px hover:bg-ocean-dark hover:shadow-lg disabled:opacity-50;
+  }
+  .btn-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-medium text-ocean-dark shadow-md shadow-black/10 transition hover:-translate-y-px hover:bg-foam;
   }
   .field {
-    @apply w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm placeholder:text-neutral-400 focus:border-black focus:outline-none focus:ring-1 focus:ring-black;
+    @apply w-full rounded-xl border border-sand-deep/70 bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-ink/35 focus:border-ocean focus:outline-none focus:ring-2 focus:ring-ocean/20;
   }
   .card {
-    @apply rounded-xl border border-neutral-200 bg-white;
+    @apply rounded-3xl border border-sand-deep/40 bg-white shadow-[0_10px_40px_-12px_rgba(7,59,70,0.15)];
   }
 }

@@ -8,16 +8,18 @@ create table if not exists properties (
 
 create table if not exists clients (
   id serial primary key,
-  name text not null,
-  phone text,
+  name text,
+  dni text,
   email text,
+  phone text,
+  patente text,
   notes text
 );
 
 create table if not exists bookings (
   id serial primary key,
   property_id int not null references properties(id),
-  client_id int not null references clients(id),
+  client_id int references clients(id),
   check_in date not null,
   check_out date not null,
   guests int,

@@ -34,7 +34,7 @@ export default function BookingForm({
   const [error, formAction, pending] = useActionState(action, undefined);
 
   return (
-    <form action={formAction} className="grid max-w-xl gap-4 text-sm [&_label]:grid [&_label]:gap-1 [&_label]:font-medium">
+    <form action={formAction} className="grid gap-5 text-sm [&_label]:grid [&_label]:gap-1.5 [&_label]:font-medium [&_label]:text-ink/70">
       <label>
         Propiedad
         <select name="property_id" defaultValue={defaults.property_id} required className={input}>
@@ -49,7 +49,7 @@ export default function BookingForm({
       <label>
         Cliente
         <select name="client_id" defaultValue={defaults.client_id ?? ""} className={input}>
-          <option value="">{isNew ? "— Cliente nuevo (completar abajo) —" : "—"}</option>
+          <option value="">{isNew ? "— Sin cliente / cliente nuevo (abajo) —" : "— Sin cliente —"}</option>
           {clients.map((c) => (
             <option key={c.id} value={c.id}>
               {c.name}
@@ -60,7 +60,10 @@ export default function BookingForm({
       {isNew && (
         <div className="grid grid-cols-2 gap-3">
           <input name="new_client_name" placeholder="Nombre del cliente nuevo" className={input} />
+          <input name="new_client_dni" placeholder="DNI" className={input} />
+          <input name="new_client_email" type="email" placeholder="Email" className={input} />
           <input name="new_client_phone" placeholder="Teléfono" className={input} />
+          <input name="new_client_patente" placeholder="Patente" className={`${input} col-span-2`} />
         </div>
       )}
 

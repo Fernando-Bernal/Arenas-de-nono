@@ -9,16 +9,18 @@ const text = (fd: FormData, key: string) => String(fd.get(key) ?? "").trim() || 
 export async function saveBooking(id: number | null, _: string | undefined, fd: FormData) {
   const check_in = text(fd, "check_in");
   const check_out = text(fd, "check_out");
-  const newName = text(fd, "new_client_name");
+  const nc = Object.fromEntries(
+    ["name", "dni", "email", "phone", "patente"].map((k) => [k, text(fd, `new_client_${k}`)]),
+  );
+  const hasNewClient = Object.values(nc).some(Boolean);
   let clientId = Number(fd.get("client_id")) || null;
   let createdClient = false;
 
-  if (!newName && !clientId) return "Elegí un cliente o cargá uno nuevo";
-
   let bookingId = id;
   try {
-    if (newName) {
-      const [c] = await sql`insert into clients (name, phone) values (${newName}, ${text(fd, "new_client_phone")}) returning id`;
+    if (hasNewClient) {
+      const [c] = await sql`insert into clients (name, dni, email, phone, patente)
+        values (${nc.name}, ${nc.dni}, ${nc.email}, ${nc.phone}, ${nc.patente}) returning id`;
       clientId = c.id;
       createdClient = true;
     }

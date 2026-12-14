@@ -1,37 +1,57 @@
 import Link from "next/link";
+import PageHeader from "@/components/PageHeader";
 import { sql } from "@/lib/db";
 import { createClient } from "./actions";
 
 export const dynamic = "force-dynamic";
 
-const input = "field w-auto!";
+const input = "field w-auto! flex-1";
 
 export default async function ClientsPage() {
   const clients = await sql`
-    select c.id, c.name, c.phone, c.email, count(b.id) as bookings
+    select c.id, coalesce(c.name, c.email, c.phone, c.dni, 'Sin nombre') as name, c.dni, c.phone, c.email, c.patente,
+           count(b.id) as bookings
     from clients c left join bookings b on b.client_id = c.id
     group by c.id order by c.name`;
 
   return (
-    <div className="max-w-2xl">
-      <h1 className="mb-4 text-xl font-semibold">Clientes</h1>
-      <form action={createClient} className="mb-6 flex flex-wrap gap-2 text-sm">
-        <input name="name" placeholder="Nombre" required className={input} />
-        <input name="phone" placeholder="Teléfono" className={input} />
-        <input name="email" type="email" placeholder="Email" className={input} />
-        <button className="btn">Agregar</button>
-      </form>
-      <ul className="text-sm">
-        {clients.map((c) => (
-          <li key={c.id} className="flex gap-3 border-b py-2">
-            <Link href={`/clientes/${c.id}`} className="underline">
-              {c.name}
-            </Link>
-            <span className="text-neutral-500">{[c.phone, c.email].filter(Boolean).join(" · ")}</span>
-            <span className="ml-auto text-neutral-500">{c.bookings} reservas</span>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <>
+      <PageHeader eyebrow="Huéspedes" title="Clientes" subtitle={`${clients.length} registrados`} />
+
+      <div className="grid max-w-3xl gap-6">
+        <form action={createClient} className="card flex flex-wrap gap-2 p-5">
+          <input name="name" placeholder="Nombre" className={input} />
+          <input name="dni" placeholder="DNI" className={input} />
+          <input name="email" type="email" placeholder="Email" className={input} />
+          <input name="phone" placeholder="Teléfono" className={input} />
+          <input name="patente" placeholder="Patente" className={input} />
+          <button className="btn">Agregar</button>
+        </form>
+
+        <ul className="card divide-y divide-sand-deep/30 overflow-hidden text-sm">
+          {clients.map((c) => (
+            <li key={c.id}>
+              <Link href={`/clientes/${c.id}`} className="flex items-center gap-4 px-6 py-4 transition-colors hover:bg-foam/50">
+                <span className="flex size-10 items-center justify-center rounded-full bg-sand text-sm font-semibold text-ocean-dark">
+                  {c.name.split(" ").map((w: string) => w[0]).slice(0, 2).join("").toUpperCase()}
+                </span>
+                <span>
+                  <span className="block font-semibold">{c.name}</span>
+                  <span className="text-ink/50">
+                    {[c.dni && `DNI ${c.dni}`, c.phone, c.email, c.patente && `Patente ${c.patente}`]
+                      .filter(Boolean)
+                      .join(" · ")}
+                  </span>
+                </span>
+                <span className="ml-auto rounded-full bg-foam px-3 py-1 text-xs text-ocean-dark">
+                  {c.bookings} {Number(c.bookings) === 1 ? "reserva" : "reservas"}
+                </span>
+              </Link>
+            </li>
+          ))}
+          {clients.length === 0 && <li className="p-8 text-center text-ink/50">Todavía no hay clientes.</li>}
+        </ul>
+      </div>
+    </>
   );
 }
