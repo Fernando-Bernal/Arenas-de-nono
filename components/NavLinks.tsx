@@ -14,7 +14,7 @@ export default function NavLinks() {
   const pathname = usePathname();
 
   return (
-    <div className="flex gap-1">
+    <div className="order-last flex w-full gap-1 overflow-x-auto sm:order-none sm:w-auto">
       {links.map(([href, label]) => {
         const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
         return (
@@ -22,7 +22,7 @@ export default function NavLinks() {
             key={href}
             href={href}
             aria-current={active ? "page" : undefined}
-            className={`rounded-full px-4 py-1.5 text-sm transition-colors ${
+            className={`whitespace-nowrap rounded-full px-4 py-1.5 text-sm transition-colors ${
               active
                 ? "bg-blue-50 font-bold text-blue-700"
                 : "font-medium text-ink/60 hover:bg-foam hover:text-ink"

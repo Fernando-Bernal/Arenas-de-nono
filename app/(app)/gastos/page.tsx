@@ -86,8 +86,8 @@ export default async function ExpensesPage({ searchParams }: PageProps<"/gastos"
           </div>
         )}
 
-        <div className="card overflow-hidden">
-          <table className="w-full text-left text-sm">
+        <div className="card overflow-x-auto">
+          <table className="w-full min-w-[40rem] text-left text-sm">
             <thead className="bg-sand/40 text-xs uppercase tracking-wider text-ink/50">
               <tr>
                 <th className="px-6 py-4 font-medium">Fecha</th>
