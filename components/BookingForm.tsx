@@ -34,7 +34,7 @@ export default function BookingForm({
   const [error, formAction, pending] = useActionState(action, undefined);
 
   return (
-    <form action={formAction} className="grid gap-5 text-sm [&_label]:grid [&_label]:gap-1.5 [&_label]:font-medium [&_label]:text-ink/70">
+    <form action={formAction} className="grid gap-5 text-sm [&_label]:grid [&_label]:min-w-0 [&_label]:gap-1.5 [&_label]:font-medium [&_label]:text-ink/70">
       <label>
         Propiedad
         <select name="property_id" defaultValue={defaults.property_id} required className={input}>

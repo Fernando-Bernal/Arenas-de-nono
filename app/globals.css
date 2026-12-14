@@ -34,7 +34,7 @@ body {
     @apply inline-flex items-center justify-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-medium text-ocean-dark shadow-md shadow-black/10 transition hover:-translate-y-px hover:bg-foam;
   }
   .field {
-    @apply w-full rounded-xl border border-sand-deep/70 bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-ink/35 focus:border-ocean focus:outline-none focus:ring-2 focus:ring-ocean/20;
+    @apply w-full min-w-0 rounded-xl border border-sand-deep/70 bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-ink/35 focus:border-ocean focus:outline-none focus:ring-2 focus:ring-ocean/20;
   }
   .card {
     @apply rounded-3xl border border-sand-deep/40 bg-white shadow-[0_10px_40px_-12px_rgba(7,59,70,0.15)];

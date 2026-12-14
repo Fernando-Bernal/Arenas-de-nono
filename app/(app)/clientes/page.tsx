@@ -5,7 +5,7 @@ import { createClient } from "./actions";
 
 export const dynamic = "force-dynamic";
 
-const input = "field w-auto! flex-1";
+const input = "field sm:w-auto! sm:flex-1";
 
 export default async function ClientsPage() {
   const clients = await sql`
@@ -19,7 +19,7 @@ export default async function ClientsPage() {
       <PageHeader eyebrow="Huéspedes" title="Clientes" subtitle={`${clients.length} registrados`} />
 
       <div className="grid max-w-3xl gap-6">
-        <form action={createClient} className="card flex flex-wrap gap-2 p-5">
+        <form action={createClient} className="card grid gap-2 p-5 sm:flex sm:flex-wrap">
           <input name="name" placeholder="Nombre" className={input} />
           <input name="dni" placeholder="DNI" className={input} />
           <input name="email" type="email" placeholder="Email" className={input} />
@@ -35,7 +35,7 @@ export default async function ClientsPage() {
                 <span className="flex size-10 items-center justify-center rounded-full bg-sand text-sm font-semibold text-ocean-dark">
                   {c.name.split(" ").map((w: string) => w[0]).slice(0, 2).join("").toUpperCase()}
                 </span>
-                <span>
+                <span className="min-w-0 break-words">
                   <span className="block font-semibold">{c.name}</span>
                   <span className="text-ink/50">
                     {[c.dni && `DNI ${c.dni}`, c.phone, c.email, c.patente && `Patente ${c.patente}`]
@@ -43,7 +43,7 @@ export default async function ClientsPage() {
                       .join(" · ")}
                   </span>
                 </span>
-                <span className="ml-auto rounded-full bg-foam px-3 py-1 text-xs text-ocean-dark">
+                <span className="ml-auto shrink-0 whitespace-nowrap rounded-full bg-foam px-3 py-1 text-xs text-ocean-dark">
                   {c.bookings} {Number(c.bookings) === 1 ? "reserva" : "reservas"}
                 </span>
               </Link>

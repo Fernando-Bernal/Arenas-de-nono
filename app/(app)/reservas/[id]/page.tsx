@@ -61,11 +61,11 @@ export default async function BookingPage({ params }: PageProps<"/reservas/[id]"
           {b.notes && <span className="basis-full text-ink/60">{b.notes}</span>}
         </div>
 
-        <div className="grid grid-cols-3 gap-4">
+        <div className="grid grid-cols-3 gap-2 sm:gap-4">
           {stats.map(([label, value, bg]) => (
-            <div key={label} className={`rounded-2xl p-5 ${bg}`}>
-              <div className="text-xs font-medium uppercase tracking-wider text-ink/50">{label}</div>
-              <div className="mt-1 font-display text-2xl">{value}</div>
+            <div key={label} className={`min-w-0 rounded-2xl p-3 sm:p-5 ${bg}`}>
+              <div className="text-[10px] font-medium uppercase tracking-wider text-ink/50 sm:text-xs">{label}</div>
+              <div className="mt-1 font-display text-base sm:text-2xl">{value}</div>
             </div>
           ))}
         </div>
